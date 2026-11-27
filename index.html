@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="clic">Clic</div>
+    <div id="out"></div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+<!-- Une seule page HTML, sans serveur ni npm. Enregistre-la en test.html et ouvre-la dans Chrome ou Edge.
+
+html
+<button id="btn">Connecter</button>
+<pre id="out"></pre>
+
+<script>
+document.getElementById("btn").onclick = async () => {
+  const port = await navigator.serial.requestPort();
+  await port.open({ baudRate: 9600 });
+
+  const reader = port.readable
+    .pipeThrough(new TextDecoderStream())
+    .getReader();
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    document.getElementById("out").textContent += value;
+  }
+};
+</script>
+
+Pourquoi ces choix :
+
+Le bouton : requestPort() exige un clic de l’utilisateur, sinon le navigateur refuse.
+baudRate: 9600 : la vitesse doit être la même que celle de la carte. Si tu vois du charabia, essaie 115200, l’autre valeur courante.
+TextDecoderStream : le port renvoie des octets bruts, ce filtre les convertit en texte lisible.
+Pas de découpage en lignes : pour une démo, afficher le flux brut suffit.
+
+Avant la démo :
+
+Si file:// pose problème, lance python3 -m http.server dans le dossier et ouvre http://localhost:8000/test.html. localhost est accepté sans HTTPS.
+Ferme tout autre programme qui utilise le port (Arduino IDE, PuTTY...), car un seul programme peut l’ouvrir à la fois.
+Dans la fenêtre de choix, ta carte apparaît sous un nom de port série. Si la liste est vide, la carte n’est pas vue comme un port série et il faudra passer par WebUSB.
+
+Dis-moi ce qui s’affiche une fois la page testée, ça m’indiquera le format des données. -->
